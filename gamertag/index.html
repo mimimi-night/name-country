@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamer Tag Generator – Free Cool, Cute & Funny Gamertag Ideas</title>
+<meta name="description" content="Free gamer tag generator. Get cool, cute, funny or dark gamertag ideas for FPS, battle royale, MMO and more. Add your name, pick a style, copy in one tap.">
+<style>
+:root{--bg:#14101b;--card:#1f1827;--line:#3a2f4a;--ink:#f4effa;--sub:#b5a8c7;--acc:#b690ed;--acc2:#7ee0c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(28px,6vw,42px);margin:0 0 6px;letter-spacing:-.5px}
+h1 span{color:var(--acc)}
+.lead{color:var(--sub);margin:0 0 24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+label{font-size:13px;color:var(--sub);display:block;margin:0 0 6px;font-weight:600}
+input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#120e18;color:var(--ink);font-size:16px}
+.row{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#120e18;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--acc);color:#1a1520;border-color:var(--acc);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--sub)}
+.opts input{accent-color:var(--acc)}
+.go{width:100%;margin-top:4px;padding:14px;border:0;border-radius:14px;background:var(--acc);color:#1a1520;font-size:17px;font-weight:800;cursor:pointer}
+.go:active{transform:scale(.99)}
+.list{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;word-break:break-all}
+.btns{display:flex;gap:4px;flex-shrink:0}
+.ib{border:0;background:#2a2235;color:var(--ink);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:15px}
+.ib.fav{color:#ffd36e}
+h2{font-size:18px;margin:32px 0 10px}
+.empty{color:var(--sub);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--acc2);color:#10261f;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+.faq p{color:var(--sub);margin:4px 0 14px;font-size:15px}
+.faq b{color:var(--ink)}
+footer{margin-top:40px;color:var(--sub);font-size:13px;text-align:center}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gamer Tag <span>Generator</span></h1>
+  <p class="lead">Free gamertag ideas in one tap. Pick a style, add your name if you like, and copy the one you love.</p>
+
+  <div class="panel">
+    <div class="row">
+      <label for="base">Your name or a word (optional)</label>
+      <input type="text" id="base" placeholder="e.g. Luna, Kai, Mochi" maxlength="12">
+    </div>
+    <div class="row">
+      <label>Style</label>
+      <div class="chips" id="styles"></div>
+    </div>
+    <div class="row">
+      <label>Game type</label>
+      <div class="chips" id="genres"></div>
+    </div>
+    <div class="row opts">
+      <label style="display:inline;margin:0"><input type="checkbox" id="num"> Add numbers</label>
+      <label style="display:inline;margin:0"><input type="checkbox" id="under"> Use _ underscores</label>
+      <label style="display:inline;margin:0"><input type="checkbox" id="short"> Short only (≤ 12)</label>
+      <label style="display:inline;margin:0"><input type="checkbox" id="xx"> xX Wrap Xx</label>
+    </div>
+    <button class="go" id="go">Generate 12 tags ✨</button>
+  </div>
+
+  <ul class="list" id="out"></ul>
+
+  <h2>⭐ Your favorites</h2>
+  <ul class="list" id="favs"></ul>
+
+  <div class="faq">
+    <h2>FAQ</h2>
+    <p><b>Is it free?</b><br>Yes. Generate as many gamer tags as you want.</p>
+    <p><b>Are these names available?</b><br>We can't check every platform, so search the name in your game before you change it.</p>
+    <p><b>Tips for a good gamertag</b><br>Keep it short, easy to say on voice chat, and avoid lots of numbers so friends can find you.</p>
+  </div>
+
+  <footer>Made with 💜 by puyumi · Also try <a href="../">our name ranking site</a></footer>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const W={
+ cool:{a:["Shadow","Silent","Frost","Iron","Neon","Rapid","Storm","Crimson","Ghost","Nova","Steel","Lunar","Turbo","Apex","Rogue","Zero","Blaze","Hyper","Echo","Void"],
+       n:["Wolf","Hawk","Viper","Phantom","Raven","Fang","Blade","Pulse","Strike","Comet","Falcon","Reaper","Titan","Drift","Spark","Knight","Hunter","Volt","Edge","Rider"]},
+ cute:{a:["Mochi","Fluffy","Sleepy","Peachy","Bunny","Sugar","Tiny","Cozy","Honey","Bubble","Pastel","Cloud","Puffy","Berry","Sunny","Lil","Candy","Dreamy","Kitty","Purr"],
+       n:["Paws","Bean","Puff","Muffin","Boba","Bun","Cookie","Panda","Star","Mallow","Sprout","Duckling","Kitten","Pudding","Petal","Squish","Dango","Bear","Fox","Moon"]},
+ funny:{a:["Sir","Captain","Lord","Professor","Sneaky","Spicy","Confused","Hungry","Lazy","Chaotic","Crispy","Soggy","Grumpy","Wobbly","Turbo","Angry","Mildly","Totally","Not","Big"],
+       n:["Potato","Noodle","Toaster","Pickle","Nugget","Waffle","Banana","Goose","Spoon","Sock","Taco","Llama","Burrito","Pancake","Biscuit","Cabbage","Penguin","Dumpling","Walrus","Croissant"]},
+ dark:{a:["Grim","Cursed","Hollow","Abyss","Blood","Night","Wicked","Silent","Bleak","Raven","Doom","Shade","Dread","Obsidian","Lost","Fallen","Sinister","Ashen","Vile","Black"],
+       n:["Wraith","Specter","Omen","Requiem","Vortex","Soul","Thorn","Crow","Hex","Eclipse","Revenant","Shroud","Nightmare","Ruin","Abyss","Lich","Shade","Fang","Cinder","Mourn"]}
+};
+const G={
+ any:{p:[],s:[]},
+ fps:{p:["Aim","Scope","Head","Snipe","Recoil"],s:["Shot","Sniper","Aim","Trigger","Ops","Squad","Sight"]},
+ br:{p:["Drop","Zone","Loot","Last"],s:["Drop","Zone","Loot","Survivor","Royale","Victory","Squad"]},
+ mmo:{p:["Arcane","Mystic","Elder","Rune","Holy"],s:["Mage","Knight","Paladin","Rogue","Healer","Ranger","Bard"]},
+ cozy:{p:["Garden","Cottage","Farm","Bloom"],s:["Farmer","Baker","Villager","Crafter","Gardener","Builder"]}
+};
+const SL={cool:"😎 Cool",cute:"🧸 Cute",funny:"🤪 Funny",dark:"🖤 Dark"};
+const GL={any:"🎮 Any",fps:"🎯 FPS / Shooter",br:"🪂 Battle Royale",mmo:"🗡️ RPG / MMO",cozy:"🌱 Cozy"};
+let style="cool",genre="any";
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1).toLowerCase():s;
+function chips(el,map,get,set){el.innerHTML="";Object.entries(map).forEach(([k,v])=>{const b=document.createElement("button");b.className="chip"+(get()===k?" on":"");b.textContent=v;b.onclick=()=>{set(k);chips(el,map,get,set)};el.appendChild(b)})}
+chips($("#styles"),SL,()=>style,v=>style=v);
+chips($("#genres"),GL,()=>genre,v=>genre=v);
+
+function one(){
+ const w=W[style],g=G[genre],base=cap(($("#base").value||"").replace(/[^A-Za-z0-9]/g,""));
+ const A=g.p.length&&Math.random()<.35?pick(g.p):pick(w.a);
+ const N=g.s.length&&Math.random()<.4?pick(g.s):pick(w.n);
+ const forms=base?[[A,base],[base,N],[base,"The",N],[A,base,N].slice(0,2),[base,"Of",N]]:[[A,N],[N,"Of",A],["The",A,N],[A,N]];
+ let parts=pick(forms);
+ if(style==="cute"&&!base&&Math.random()<.3)parts=[pick(w.a),pick(w.n)];
+ let t=parts.join($("#under").checked?"_":"");
+ if($("#num").checked)t+=pick(["7","13","99","404","777","21","x","XD","0"]);
+ if($("#xx").checked)t="xX"+t+"Xx";
+ return t;
+}
+function gen(){
+ const out=new Set();let tries=0;const short=$("#short").checked;
+ while(out.size<12&&tries<400){tries++;const t=one();if(short&&t.length>12)continue;out.add(t)}
+ render($("#out"),[...out]);
+}
+function render(ul,arr,isFav){
+ ul.innerHTML="";
+ if(!arr.length){ul.innerHTML='<li class="empty">'+(isFav?"Tap ☆ to save tags you like.":"")+'</li>';return}
+ const favs=load();
+ arr.forEach(t=>{const li=document.createElement("li");li.className="item";
+  li.innerHTML='<span class="tag"></span><span class="btns"><button class="ib" title="Copy">📋</button><button class="ib'+(favs.includes(t)?' fav':'')+'" title="Favorite">'+(favs.includes(t)?'★':'☆')+'</button></span>';
+  li.querySelector(".tag").textContent=t;
+  const [c,f]=li.querySelectorAll("button");
+  c.onclick=()=>copy(t);
+  f.onclick=()=>{toggle(t);gen.last&&render($("#out"),gen.last);render($("#favs"),load(),true)};
+  ul.appendChild(li)});
+ if(!isFav)gen.last=arr;
+}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}).finally(()=>{const x=$("#toast");x.classList.add("show");setTimeout(()=>x.classList.remove("show"),1200)})}
+let mem=[];
+function load(){try{return JSON.parse(localStorage.getItem("gt-favs")||"[]")}catch(e){return mem}}
+function toggle(t){let f=load();f=f.includes(t)?f.filter(x=>x!==t):[t,...f].slice(0,50);mem=f;try{localStorage.setItem("gt-favs",JSON.stringify(f))}catch(e){}}
+$("#go").onclick=gen;
+$("#base").addEventListener("keydown",e=>{if(e.key==="Enter")gen()});
+gen();render($("#favs"),load(),true);
+</script>
+</body>
+</html>
